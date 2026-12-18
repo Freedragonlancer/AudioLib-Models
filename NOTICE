@@ -1,0 +1,23 @@
+AudioLib Style 128 CC0 edition v1.0.0
+Modified by the AudioLib Explorer project.
+
+The audio backbone is derived from LAION CLAP HTSAT unfused.
+Upstream model: https://huggingface.co/laion/clap-htsat-unfused/tree/8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a
+Upstream model license: Apache License 2.0 (see LICENSE).
+Research: Wu et al., Large-Scale Contrastive Language-Audio Pretraining
+with Feature Fusion and Keyword-to-Caption Augmentation, https://arxiv.org/abs/2211.06687
+
+Modification notice for style128.onnx:
+AudioLib uses the first four audio hidden states, pools normalized means
+and standard deviations, and applies a centered 128-component PCA
+projection. It exports this audio-only graph to ONNX opset 17. The
+original text encoder and final CLAP projection are not used for ranking.
+The resulting vectors are specific to this model ID.
+The PCA head was newly fitted on 1,555 deduplicated CC0-1.0 audio clips
+from bank-sfx by Jacob121294. Original sources include Kenney, OpenGameArt
+(100 CC0 SFX by rubberduck) and Freesound contributors listed upstream.
+Source credits: https://huggingface.co/datasets/Jacob121294/bank-sfx/blob/22dc2d7a7c2ff62e53a0cdbd881b533335f7dbae/CREDITS.csv
+The CC0 designation applies to the adaptation audio. The pretrained
+backbone and this distribution are under the Apache License 2.0.
+This is an independent adaptation. No upstream endorsement is implied.
+ONNX Runtime and GPU libraries are separate downloads.
